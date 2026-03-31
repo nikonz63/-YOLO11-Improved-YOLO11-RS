@@ -1,3 +1,67 @@
+
+# Improved YOLO11: Small Object Detection for Remote Sensing
+### 基于改进 YOLO11 的遥感图像小目标检测系统
+
+---
+
+## 🌟 项目简介 | Project Overview
+针对遥感图像（如 VisDrone 数据集）中**目标极小、背景复杂、光照剧烈变化**等痛点，本项目通过算法创新与工程优化，显著提升了模型对微小目标的感知力。
+This project addresses the challenges of detecting tiny objects in complex backgrounds and varied lighting within UAV imagery. By introducing algorithmic innovations, the model’s sensitivity to low-resolution targets is significantly enhanced.
+
+---
+
+## 🛠️ 核心改进 | Key Improvements
+
+### 1. MSFE (Multi-Scale Feature Enhancement)
+* **中文**：自主设计 **MSFE（多尺度特征增强）** 模块，通过 P2/P3 层跨尺度融合，强化微小目标的语义提取，解决漏检问题。
+* **English**: Designed the **MSFE** module to enhance semantic extraction of tiny targets via P2/P3 cross-scale fusion, effectively reducing the missed detection rate.
+
+### 2. Coordinate Attention (CoordAtt)
+* **中文**：集成 **CoordAtt（坐标注意力）** 机制，将精确的位置信息嵌入通道关系中，增强模型在复杂遮挡环境下的定位鲁棒性。
+* **English**: Integrated **Coordinate Attention** to embed precise spatial information into channel relationships, boosting localization robustness under heavy occlusion.
+
+### 3. TensorRT Deployment
+* **中文**：利用 **TensorRT** 对模型进行量化与推理加速，在嵌入式边缘设备上实现了高性能的实时检测。
+* **English**: Leveraged **TensorRT** for model quantization and inference acceleration, achieving high-performance real-time detection on embedded edge devices.
+
+---
+
+## 📂 项目结构 | Project Structure
+* `ultralytics/nn/modules/block.py`: **MSFE** 与 **CoordAtt** 的具体代码实现 (Core implementation of custom modules).
+* `cfg/models/11/ayolo_msfe_CA.yaml`: 改进后的模型结构配置文件 (Improved model architecture configuration).
+* `train_msfe+CA.py`: 适配自定义模块的训练启动脚本 (Training script optimized for custom modules).
+
+---
+
+## 🚀 快速上手 | Getting Started
+
+### 1. 安装环境 | Install Requirements
+```bash
+pip install ultralytics
+# Ensure TensorRT is configured for deployment testing
+```
+
+### 2. 模型训练 | Training
+```bash
+python train_msfe+CA.py
+```
+
+### 3. 结果推理 | Inference
+```bash
+yolo task=detect mode=predict model=best.pt source='path/to/remote_sensing_images'
+```
+
+---
+
+## 📈 实验结论 | Conclusion
+在 **VisDrone-DET** 验证集上，改进后的模型在 **mAP@0.5** 指标上相比原始 YOLO11n 实现了跨越式提升，证明了该方案在遥感测绘及城市管理中的应用价值。
+On the **VisDrone-DET** validation set, the improved model achieved a significant leap in **mAP@0.5** compared to the baseline, demonstrating its value in remote sensing and urban management.
+
+---
+
+## 📝 许可证 | License
+本项目采用 **MIT License**。
+Licensed under the **MIT License**.
 <div align="center">
   <p>
     <a href="https://www.ultralytics.com/events/yolovision" target="_blank">
