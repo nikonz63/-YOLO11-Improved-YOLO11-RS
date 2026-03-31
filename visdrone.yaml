@@ -1,0 +1,11 @@
+# 1. 根目录：这是所有 images 和 labels 文件夹的“爸爸”
+path: D:/AAanconda/visdata/vis
+
+# 2. 相对路径：从上面的 path 出发，去哪里找图
+train: images/train
+val: images/val
+test: images/test
+
+# 3. 分类信息：nc 是类别总数，names 是具体的中文或英文名字
+nc: 10  # <--- 这里改成你实际的类别总数
+names: ['pedestrian','people','bicycle','car','van','truck','tricycle','awning-tricycle','bus','motor']
